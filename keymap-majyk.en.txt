@@ -23,8 +23,7 @@ Hardware
   - Two halves of 3 × 6 keys, three thumb keys and one rotary encoder
     (clickable) on each side, one trackball per half. RP2040 controller.
   - The USB cable plugs into the RIGHT half (master).
-  - The six keys on the bottom row, below the thumbs, are not used: they are
-    uncomfortable and make the keyboard move.
+  - The six keys on the bottom row, below the thumbs, are not used.
 
 Layers
   Layer    Access                             Contents
@@ -303,16 +302,8 @@ on the system.
 
 
 --------------------------------------------------------------------------------
-12. BUILDING AND FLASHING
+12. FLASHING
 --------------------------------------------------------------------------------
-
-Building
-  From the workstation: run ximi.sh (in the qmk_firmware folder mounted over
-  SFTP). In the pizza container: the ximi command. Both run:
-
-    make fingerpunch/ximi/v2:majyk FP_TRACKBALL_BOTH=yes RGB_MATRIX_ENABLE=yes ENCODER_ENABLE=yes -j4
-
-  Output: ~/qmk_firmware/fingerpunch_ximi_v2_majyk.uf2 (about 64 KB).
 
 Flashing (both halves, one after the other)
   1. Plug in the half to flash on its own.
@@ -325,12 +316,6 @@ Flashing (both halves, one after the other)
 
   Quick check after flashing: Tab + Q must give €, and the red (Linux) or
   blue (Windows) signal must light up when plugged in.
-
-Changing the keymap
-  Files: ~/qmk_firmware/keyboards/fingerpunch/ximi/v2/keymaps/majyk/
-  (keymap.c, config.h, rules.mk). The folder is a git repository: each
-  change is recorded in a commit. A backup is made every day (kept 14 days)
-  and every month (kept one year) in ~/backups/qmk/.
 
 ================================================================================
  Ximi v2 · majyk keymap · 4 December 2026
