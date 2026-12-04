@@ -1,0 +1,337 @@
+================================================================================
+ FINGERPUNCH XIMI v2 — "majyk" KEYMAP
+ Split keyboard in French AZERTY, two trackballs, two encoders.
+ One firmware for both Linux and Windows.
+ Documentation as of 4 December 2026 (commit 8351f56).
+ English text version of keymap-majyk.html.
+================================================================================
+
+CONTENTS
+  1. Overview                  7. Combos
+  2. Azerty layer              8. Trackballs
+  3. NumArr layer              9. Encoders
+  4. Spec layer               10. Linux / Windows: special characters
+  5. Fun layer                11. Lighting
+  6. Gaming layer             12. Building and flashing
+
+
+--------------------------------------------------------------------------------
+1. OVERVIEW
+--------------------------------------------------------------------------------
+
+Hardware
+  - Two halves of 3 × 6 keys, three thumb keys and one rotary encoder
+    (clickable) on each side, one trackball per half. RP2040 controller.
+  - The USB cable plugs into the RIGHT half (master).
+  - The six keys on the bottom row, below the thumbs, are not used: they are
+    uncomfortable and make the keyboard move.
+
+Layers
+  Layer    Access                             Contents
+  -------  ---------------------------------  ----------------------------------
+  Azerty   default                            normal typing
+  NumArr   hold Backspace                     digits, operators, arrows,
+                                              < > { }
+  Spec     hold Tab                           accents, symbols, € @ |
+  Fun      hold ^                             F1–F12, windows, system, LEDs
+  Gaming   ^ + bottom-left key                layout for games (locked)
+  Precis   hold Y                             slower trackballs,
+                                              keyboard unchanged
+
+Dual-function keys
+  Many keys do one thing when TAPPED and another when HELD (longer than
+  200 ms, or combined with another key).
+
+Reading the diagrams
+  - 1st line of a key: what it types.
+  - 2nd line: the hold effect (layer or modifier), the character obtained
+    with Shift ("Sh: ["), or a note.
+  - ▽        transparent: does the same as on Azerty.
+  - —        no effect.
+  - [held]   the key held to show this layer.
+  - (Mute), (Play): the encoders, with the effect of their click.
+  - Below the three rows: the thumb keys and the encoders.
+  - The six unused bottom keys are not drawn.
+  - Key labels are in English (Del, Enter, Esc, Space, Bksp = Backspace,
+    Home, End); the characters typed are those of the French layout.
+
+
+--------------------------------------------------------------------------------
+2. AZERTY LAYER (base layer)
+--------------------------------------------------------------------------------
+
++---------+---------+---------+---------+---------+---------+    +---------+---------+---------+---------+---------+---------+
+|   GUI   |    A    |    Z    |    E    |    R    |    T    |    |    Y    |    U    |    I    |    O    |    P    |   Del   |
+|  (Win)  |         |         |         |         |         |    |  Precis |         |         |         |         |         |
++---------+---------+---------+---------+---------+---------+    +---------+---------+---------+---------+---------+---------+
+|    (    |    Q    |    S    |    D    |    F    |    G    |    |    H    |    J    |    K    |    L    |    M    |    )    |
+|  Sh: [  |         |         |         |         |         |    |         |         |         |         |         |  Sh: ]  |
++---------+---------+---------+---------+---------+---------+    +---------+---------+---------+---------+---------+---------+
+| Ctrl+Sh |    W    |    X    |    C    |    V    |    B    |    |    N    |    ,    |    ;    |    :    |    !    |    ^    |
+|         |         |         |         |         |         |    |         |         |         |         |  Sh: \  |   Fun   |
++---------+---------+---------+---------+---------+---------+    +---------+---------+---------+---------+---------+---------+
+
+             (Mute)               Tab      Enter      Esc            Menu     Space      Bksp               (Play)
+             vol ±                Spec     Shift      Ctrl           Alt      Shift     NumArr             track ±
+
+Key points
+  - Shift + ( gives [, Shift + ) gives ], Shift + ! gives \.
+  - Both Shifts are under the thumbs: hold Enter or Space.
+  - Esc / Ctrl and Menu / Alt are the inner thumb keys.
+  - Bottom left: Ctrl+Shift held together (shortcuts such as Ctrl+Shift+T).
+  - Holding Y turns on the trackball precision mode (see 8); tapped, it
+    types "y".
+
+
+--------------------------------------------------------------------------------
+3. NUMARR LAYER (hold Backspace)
+--------------------------------------------------------------------------------
+
++---------+---------+---------+---------+---------+---------+    +---------+---------+---------+---------+---------+---------+
+|    ▽    |    6    |    7    |    8    |    9    |    0    |    |   Pg↑   |    '    |    ↑    |    "    |   Home  |    ▽    |
+|         |         |         |         |         |         |    |         |         |         |         |         |         |
++---------+---------+---------+---------+---------+---------+    +---------+---------+---------+---------+---------+---------+
+|    %    |    1    |    2    |    3    |    4    |    5    |    |   Pg↓   |    ←    |    ↓    |    →    |   End   |    ²    |
+|         |         |         |         |         |         |    |         |         |         |         |         |  Sh: ³  |
++---------+---------+---------+---------+---------+---------+    +---------+---------+---------+---------+---------+---------+
+|    ▽    |    /    |    *    |    -    |    +    |    =    |    |    <    |    >    |    {    |    }    |    ≤    |    ≥    |
+|         |         |         |         |         |         |    |         |         |         |         |         |         |
++---------+---------+---------+---------+---------+---------+    +---------+---------+---------+---------+---------+---------+
+
+               ▽                   ▽         ▽         ▽              ▽         ▽        Bksp                 ▽
+                                                                                        [held]
+
+  - The digits are NUMPAD digits: they work whatever the Caps/Shift state.
+    The keyboard turns Num Lock back on automatically as soon as the
+    computer turns it off.
+  - ² gives ³ with Shift. ², ≤ and ≥ are special characters (see 10).
+
+
+--------------------------------------------------------------------------------
+4. SPEC LAYER (hold Tab)
+--------------------------------------------------------------------------------
+
++---------+---------+---------+---------+---------+---------+    +---------+---------+---------+---------+---------+---------+
+|    ▽    |    à    |    è    |    é    |    ®    |    &    |    |    |    |    ù    |    —    |    °    |    —    |    —    |
+|         |    À    |    È    |    É    |         |         |    |         |    Ù    |         |         |         |         |
++---------+---------+---------+---------+---------+---------+    +---------+---------+---------+---------+---------+---------+
+|    —    |    €    |    $    |    #    |    _    |    -    |    |    `    |    ~    |    —    |    →    |    µ    |    —    |
+|         |         |         |         |         |         |    |   dead  |   dead  |         |         |         |         |
++---------+---------+---------+---------+---------+---------+    +---------+---------+---------+---------+---------+---------+
+|    ▽    |    —    |    —    |    ç    |    —    |   Mail  |    |    @    |    ¿    |    —    |    —    |    ¡    |    —    |
+|         |         |         |    Ç    |         |         |    |         |         |         |         |         |         |
++---------+---------+---------+---------+---------+---------+    +---------+---------+---------+---------+---------+---------+
+
+               ▽                  Tab        ▽         ▽              ▽         ▽         ▽                   ▽
+                                 [held]
+
+  - Accented letters give their capital with Shift (Shift + é = É). Shift
+    can stay held: "ÉTÉ" is typed in one go.
+  - Mail types the e-mail address stored in the firmware.
+  - ` and ~ are dead keys on the French layout: type Space afterwards to get
+    the character on its own.
+
+
+--------------------------------------------------------------------------------
+5. FUN LAYER (hold ^)
+--------------------------------------------------------------------------------
+
++---------+---------+---------+---------+---------+---------+    +---------+---------+---------+---------+---------+---------+
+|    ▽    |    F1   |    F2   |    F3   |    F4   |    —    |    |  OS Win |  OS Lnx |  Win+↑  |    —    |    —    |   LED   |
+|         |         |         |         |         |         |    |   blue  |   red   |         |         |         |  on/off |
++---------+---------+---------+---------+---------+---------+    +---------+---------+---------+---------+---------+---------+
+|    —    |    F5   |    F6   |    F7   |    F8   |    —    |    |    —    |  Win+←  |  Win+↓  |  Win+→  |    —    |    —    |
+|         |         |         |         |         |         |    |         |         |         |         |         |         |
++---------+---------+---------+---------+---------+---------+    +---------+---------+---------+---------+---------+---------+
+|  Gaming |    F9   |   F10   |   F11   |   F12   |    —    |    | C+A+Del |  Alt+F4 | C+S+Esc |   Boot  |  Reboot |    ^    |
+|   lock  |         |         |         |         |         |    |         |         | task mgr|  flash  |         |  [held] |
++---------+---------+---------+---------+---------+---------+    +---------+---------+---------+---------+---------+---------+
+
+               ▽                   ▽         ▽         ▽              ▽         ▽         ▽                   ▽
+
+  C+A+Del = Ctrl+Alt+Delete; C+S+Esc = Ctrl+Shift+Esc (task manager).
+
+  - Win+↑ ← ↓ →: maximise and snap windows (Windows and GNOME).
+  - OS Win / OS Lnx: force the special-character mode if detection got it
+    wrong (see 10). The choice lasts until the keyboard is plugged in again.
+  - LED: turn the lighting on or off.
+  - Gaming: switches to the Gaming layer, which stays active until you leave
+    it with its Azerty key.
+  - Boot puts the right half into flashing mode; Reboot restarts it.
+
+
+--------------------------------------------------------------------------------
+6. GAMING LAYER (locked: ^ + Gaming to enter, Azerty to leave)
+--------------------------------------------------------------------------------
+
++---------+---------+---------+---------+---------+---------+    +---------+---------+---------+---------+---------+---------+
+|   Esc   |   Tab   |    A    |    Z    |    E    |    R    |    |    T    |    Y    |    U    |    I    |    O    |    P    |
+|         |         |         |         |         |         |    |         |         |         |         |         |         |
++---------+---------+---------+---------+---------+---------+    +---------+---------+---------+---------+---------+---------+
+|  Shift  |    3    |    Q    |    S    |    D    |    F    |    |    G    |    H    |    J    |    K    |    L    |    M    |
+|         |         |         |         |         |         |    |         |         |         |         |         |         |
++---------+---------+---------+---------+---------+---------+    +---------+---------+---------+---------+---------+---------+
+|   Ctrl  |    4    |    W    |    X    |    C    |    V    |    |    B    |    N    |    ,    |    —    |    —    |  Azerty |
+|         |         |         |         |         |         |    |         |         |         |         |         |   back  |
++---------+---------+---------+---------+---------+---------+    +---------+---------+---------+---------+---------+---------+
+
+             (Mute)                2       Space       1            Enter       —        Bksp               (Play)
+
+  - Letters are shifted one column to the right: Z Q S D (the AZERTY
+    equivalent of WASD) fall under the left-hand fingers, with Shift, Ctrl
+    and digits within reach.
+  - No dual-function keys and no combos on this layer: pressing S and D
+    together does not click.
+  - The outer right thumb key stays Backspace (NumArr cannot be reached:
+    Gaming takes precedence); the encoders stay active.
+
+
+--------------------------------------------------------------------------------
+7. COMBOS
+--------------------------------------------------------------------------------
+
+Two keys pressed AT THE SAME TIME (less than 25 ms apart) produce another
+action. Combos are disabled on the Gaming layer.
+
+  Keys      Result
+  -------   ---------------------
+  A + E     æ (Æ with Shift)
+  O + E     œ (Œ with Shift)
+  F + D     left click
+  D + S     right click
+  F + S     middle click
+
+  Note: if a combo fires while typing fast, or misses when you want it, the
+  window is set in config.h (COMBO_TERM, currently 25 ms).
+
+
+--------------------------------------------------------------------------------
+8. TRACKBALLS
+--------------------------------------------------------------------------------
+
+  Trackball   Role
+  ---------   ----------------------------------------------
+  right       moves the pointer
+  left        scrolls (vertically and horizontally)
+
+  Precision mode: while Y is held, the pointer slows down a lot, to aim at a
+  small target. Releasing Y restores normal speed. A short press on Y just
+  types "y".
+
+  Clicks: through the combos F+D (left), D+S (right) and F+S (middle).
+
+
+--------------------------------------------------------------------------------
+9. ENCODERS
+--------------------------------------------------------------------------------
+
+Left — sound and text
+  Gesture                  Effect
+  -----------------------  ---------------------------
+  turn                     volume − / +
+  click                    mute
+  Shift + turn             previous / next word
+  Alt + turn               select word by word
+
+Right — music and LEDs
+  Gesture                  Effect
+  -----------------------  ---------------------------
+  turn                     previous / next track
+  click                    play / pause
+  Shift + turn             brightness
+  Ctrl + turn              hue
+  Alt + turn               saturation
+  Ctrl + Shift + turn      lighting effect
+  Ctrl + Alt + turn        effect speed
+
+  Note: lighting settings made with the encoder are saved: they survive
+  unplugging. Shift, Ctrl and Alt are the held thumb keys (Enter or Space,
+  Esc, Menu).
+
+
+--------------------------------------------------------------------------------
+10. LINUX / WINDOWS: SPECIAL CHARACTERS
+--------------------------------------------------------------------------------
+
+Characters missing from the French layout (à, é, ç, æ, œ, ², ≤, →, ®…) are not
+sent the same way on each system. The keyboard DETECTS THE SYSTEM WHEN PLUGGED
+IN and picks the right method. A 1.5 s light signal on both halves confirms
+it:
+
+  RED = Linux — Compose sequence
+    Computer setting: French layout; Compose key = Scroll Lock.
+    Fedora / GNOME:
+      gsettings set org.gnome.desktop.input-sources xkb-options "['compose:sclk']"
+    (or Tweaks → Keyboard → Compose Key).
+
+  BLUE = Windows — Unicode code
+    Computer setting: French layout; WinCompose installed and running,
+    Compose key = Right Alt.
+
+If detection is wrong: hold ^ + Y forces Windows, ^ + U forces Linux. Only
+the right half flashes then. The choice is forgotten the next time the
+keyboard is plugged in.
+
+Sequences used under Linux (Compose = Scroll Lock)
+Useful if a character does not come out: just check that the sequence exists
+on the system.
+
+  Character   Sequence                 Character   Sequence
+  ---------   ----------------------   ---------   ----------------------
+  à è ù       Compose ` a / e / u      æ œ         Compose a e / o e
+  é           Compose ' e              ¿ ¡         Compose ? ? / ! !
+  ç           Compose , c              ®           Compose O R
+  ² ³         Compose ^ 2 / ^ 3        →           Compose - >
+  ≤ ≥         Compose < = / > =
+
+  Note: on the computer, an accented capital is obtained with the same
+  sequence using the capital letter (the keyboard handles this when Shift is
+  held).
+
+
+--------------------------------------------------------------------------------
+11. LIGHTING
+--------------------------------------------------------------------------------
+
+  - Default effect: keys light up around each keystroke
+    (solid reactive wide).
+  - Automatic switch-off after 10 minutes without typing or movement, on both
+    halves together. The first keystroke turns everything back on.
+  - LEDs also turn off when the computer suspends USB.
+  - On/off: ^ + top-right key. Settings: right encoder (see 9).
+  - The system signal (red / blue) only shows if the LEDs are on.
+
+
+--------------------------------------------------------------------------------
+12. BUILDING AND FLASHING
+--------------------------------------------------------------------------------
+
+Building
+  From the workstation: run ximi.sh (in the qmk_firmware folder mounted over
+  SFTP). In the pizza container: the ximi command. Both run:
+
+    make fingerpunch/ximi/v2:majyk FP_TRACKBALL_BOTH=yes RGB_MATRIX_ENABLE=yes ENCODER_ENABLE=yes -j4
+
+  Output: ~/qmk_firmware/fingerpunch_ximi_v2_majyk.uf2 (about 64 KB).
+
+Flashing (both halves, one after the other)
+  1. Plug in the half to flash on its own.
+  2. Put it into flashing mode: quickly double-press its reset button.
+     For the right half while it is running, ^ + Boot also works.
+  3. An RPI-RP2 drive appears: copy the .uf2 file onto it. The half restarts
+     by itself.
+  4. Repeat with the other half, then reconnect the cable between the halves
+     and the USB cable on the right.
+
+  Quick check after flashing: Tab + Q must give €, and the red (Linux) or
+  blue (Windows) signal must light up when plugged in.
+
+Changing the keymap
+  Files: ~/qmk_firmware/keyboards/fingerpunch/ximi/v2/keymaps/majyk/
+  (keymap.c, config.h, rules.mk). The folder is a git repository: each
+  change is recorded in a commit. A backup is made every day (kept 14 days)
+  and every month (kept one year) in ~/backups/qmk/.
+
+================================================================================
+ Ximi v2 · majyk keymap · 4 December 2026
+================================================================================
