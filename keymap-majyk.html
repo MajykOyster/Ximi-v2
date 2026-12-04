@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ximi v2 — keymap majyk</title>
+<style>
+:root {
+	--bg: #f6f5f2; --panel: #ffffff; --ink: #1f2328; --muted: #6b7078; --line: #dcd9d2;
+	--key: #fbfaf8; --key-edge: #cfcac0;
+	--c-lt: #2f6fb3;   --c-lt-bg: #e6f0fa;
+	--c-mod: #8a5a00;  --c-mod-bg: #fbf0db;
+	--c-sp: #8b3aa8;   --c-sp-bg: #f4e8f8;
+	--c-sys: #b3261e;  --c-sys-bg: #fbe7e5;
+	--c-ms: #2e7d4f;   --c-ms-bg: #e4f4ea;
+	--accent: #2f6fb3;
+}
+@media (prefers-color-scheme: dark) {
+	:root {
+		--bg: #16181b; --panel: #1e2125; --ink: #e6e6e3; --muted: #9aa0a6; --line: #33373d;
+		--key: #262a2f; --key-edge: #3d424a;
+		--c-lt: #8ab8ec;   --c-lt-bg: #1f2e40;
+		--c-mod: #e3b45c;  --c-mod-bg: #3a2f1a;
+		--c-sp: #d39ae8;   --c-sp-bg: #35243d;
+		--c-sys: #f08c84;  --c-sys-bg: #3d2120;
+		--c-ms: #7fd0a0;   --c-ms-bg: #1d3427;
+		--accent: #8ab8ec;
+	}
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+	font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif; }
+header { padding: 40px 24px 24px; max-width: 1180px; margin: 0 auto; }
+header h1 { margin: 0 0 4px; font-size: 30px; letter-spacing: -0.01em; }
+header p { margin: 0; color: var(--muted); }
+nav { position: sticky; top: 0; z-index: 5; background: color-mix(in srgb, var(--bg) 92%, transparent);
+	backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+nav ul { list-style: none; margin: 0 auto; padding: 8px 24px; max-width: 1180px; display: flex; flex-wrap: wrap; gap: 4px 18px; }
+nav a { color: var(--muted); text-decoration: none; font-size: 14px; }
+nav a:hover { color: var(--accent); }
+main { max-width: 1180px; margin: 0 auto; padding: 8px 24px 60px; }
+section { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 22px 26px; margin: 22px 0; }
+h2 { margin: 0 0 12px; font-size: 21px; }
+h3 { margin: 22px 0 8px; font-size: 16px; }
+p { margin: 8px 0; }
+code, kbd { font: 13px/1.4 ui-monospace, "JetBrains Mono", Consolas, monospace; }
+kbd { background: var(--key); border: 1px solid var(--key-edge); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; white-space: nowrap; }
+code { background: color-mix(in srgb, var(--key-edge) 35%, transparent); border-radius: 4px; padding: 1px 4px; }
+table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 14px; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 600; font-size: 13px; }
+.note { border-left: 3px solid var(--accent); padding: 6px 12px; margin: 12px 0; color: var(--muted);
+	background: color-mix(in srgb, var(--accent) 7%, transparent); border-radius: 0 6px 6px 0; }
+.warn { border-left-color: var(--c-sys); background: color-mix(in srgb, var(--c-sys) 7%, transparent); }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 8px 28px; }
+
+/* ---------- clavier ---------- */
+.board { display: flex; justify-content: center; gap: 56px; margin: 18px 0 6px; overflow-x: auto; padding-bottom: 6px; }
+.half { display: grid; grid-template-columns: repeat(6, 70px); grid-auto-rows: 58px; gap: 5px; }
+.key { position: relative; border: 1px solid var(--key-edge); border-bottom-width: 3px; border-radius: 7px;
+	background: var(--key); display: flex; flex-direction: column; align-items: center; justify-content: center;
+	text-align: center; padding: 2px 3px; line-height: 1.15; }
+.key .t { font-size: 15px; font-weight: 600; }
+.key .s { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+.key .h { font-size: 10.5px; margin-top: 3px; font-weight: 600; }
+.key.small .t { font-size: 12px; }
+.key.enc { border-radius: 50%; width: 58px; justify-self: center; }
+.key.thumb { margin-top: 10px; }
+.key.enc.thumb { margin-top: 10px; }
+.key.none { background: transparent; border-style: dashed; opacity: .55; }
+.key.none .t { color: var(--muted); font-weight: 400; }
+.key.trns { background: transparent; border-style: dotted; }
+.key.trns .t { color: var(--muted); font-weight: 400; font-size: 12px; }
+.key.dead { opacity: .3; border-style: dashed; background: repeating-linear-gradient(45deg, transparent 0 5px, var(--line) 5px 6px); }
+.key.lt  { background: var(--c-lt-bg);  border-color: var(--c-lt); }   .key.lt .h  { color: var(--c-lt); }
+.key.mod { background: var(--c-mod-bg); border-color: var(--c-mod); }  .key.mod .h { color: var(--c-mod); }
+.key.sp  { background: var(--c-sp-bg);  border-color: var(--c-sp); }  .key.sp .t  { color: var(--c-sp); }
+.key.sys { background: var(--c-sys-bg); border-color: var(--c-sys); }  .key.sys .t { color: var(--c-sys); }
+.key.ms  { background: var(--c-ms-bg);  border-color: var(--c-ms); }   .key.ms .t  { color: var(--c-ms); }
+.key.on  { outline: 3px solid var(--accent); outline-offset: 1px; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 13px; color: var(--muted); margin-top: 8px; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { width: 16px; height: 14px; border-radius: 3px; border: 1px solid var(--key-edge); display: inline-block; }
+.layer-head { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.layer-head h2 { margin: 0; }
+.pill { font-size: 12px; padding: 2px 9px; border-radius: 999px; background: var(--c-lt-bg); color: var(--c-lt); font-weight: 600; }
+.caption { color: var(--muted); font-size: 13px; text-align: center; }
+footer { text-align: center; color: var(--muted); font-size: 13px; padding: 10px 0 40px; }
+@media print {
+	nav { display: none; } body { background: #fff; } section { break-inside: avoid; border-color: #ccc; }
+}
+</style>
+</head>
+<body>
+
+<header>
+	<h1>Fingerpunch Ximi v2 — keymap « majyk »</h1>
+	<p>Clavier split en AZERTY, deux trackballs, deux encodeurs. Un seul firmware pour Linux et Windows.
+	Documentation à jour au 4 décembre 2026 (commit <code>f612f94</code>).</p>
+</header>
+
+<nav><ul>
+	<li><a href="#apercu">Aperçu</a></li>
+	<li><a href="#azerty">Azerty</a></li>
+	<li><a href="#numarr">NumArr</a></li>
+	<li><a href="#spec">Spec</a></li>
+	<li><a href="#fun">Fun</a></li>
+	<li><a href="#gaming">Gaming</a></li>
+	<li><a href="#combos">Combos</a></li>
+	<li><a href="#pointage">Trackballs</a></li>
+	<li><a href="#encodeurs">Encodeurs</a></li>
+	<li><a href="#os">Linux / Windows</a></li>
+	<li><a href="#led">LED</a></li>
+	<li><a href="#flash">Compiler et flasher</a></li>
+</ul></nav>
+
+<main>
+
+<section id="apercu">
+	<h2>Aperçu</h2>
+	<div class="cols">
+		<div>
+			<h3>Le matériel</h3>
+			<p>Deux moitiés de 3 × 6 touches, trois touches de pouce et un encodeur rotatif (cliquable) de chaque côté,
+			une trackball par moitié. Contrôleur RP2040.</p>
+			<p>Le câble USB se branche sur la <strong>moitié droite</strong> (maître).</p>
+			<p>Les six touches de la rangée du bas, sous les pouces, ne sont pas utilisées : elles sont inconfortables
+			et font bouger le clavier.</p>
+		</div>
+		<div>
+			<h3>Les couches</h3>
+			<table>
+				<tr><th>Couche</th><th>Accès</th><th>Contenu</th></tr>
+				<tr><td><strong>Azerty</strong></td><td>par défaut</td><td>frappe normale</td></tr>
+				<tr><td><strong>NumArr</strong></td><td>maintenir <kbd>Retour arr.</kbd></td><td>chiffres, opérateurs, flèches, &lt; &gt; { }</td></tr>
+				<tr><td><strong>Spec</strong></td><td>maintenir <kbd>Tab</kbd></td><td>accents, symboles, € @ |</td></tr>
+				<tr><td><strong>Fun</strong></td><td>maintenir <kbd>^</kbd></td><td>F1–F12, fenêtres, système, LED</td></tr>
+				<tr><td><strong>Gaming</strong></td><td><kbd>^</kbd> + touche en bas à gauche</td><td>disposition pour les jeux (verrouillée)</td></tr>
+				<tr><td><strong>Precis</strong></td><td>maintenir <kbd>Y</kbd></td><td>trackballs ralenties, clavier inchangé</td></tr>
+			</table>
+		</div>
+	</div>
+	<h3>Touches à double fonction</h3>
+	<p>Beaucoup de touches font une chose quand on les <strong>tape</strong> et une autre quand on les <strong>maintient</strong>
+	(plus de 200 ms, ou combinées avec une autre touche). Sur les schémas, le texte coloré sous le caractère indique l'effet maintenu.</p>
+	<div class="legend">
+		<span><i style="background:var(--c-lt-bg);border-color:var(--c-lt)"></i>maintenu : change de couche</span>
+		<span><i style="background:var(--c-mod-bg);border-color:var(--c-mod)"></i>maintenu : modificateur</span>
+		<span><i style="background:var(--c-sp-bg);border-color:var(--c-sp)"></i>caractère spécial (suit l'OS)</span>
+		<span><i style="background:var(--c-sys-bg);border-color:var(--c-sys)"></i>système / attention</span>
+		<span><i style="background:var(--c-ms-bg);border-color:var(--c-ms)"></i>souris, LED, encodeur</span>
+		<span><i style="border-style:dotted"></i>transparente (comme Azerty)</span>
+		<span><i style="border-style:dashed;opacity:.55"></i>sans effet</span>
+	</div>
+</section>
+
+<section id="azerty">
+	<div class="layer-head"><h2>Azerty</h2><span class="pill">couche de base</span></div>
+	<div class="board" data-layer="azerty"></div>
+	<p class="caption">Les encodeurs (ronds) sont représentés avec leur clic.
+	Les six touches hachurées du bas sont inutilisées.</p>
+	<h3>À retenir</h3>
+	<ul>
+		<li><kbd>Shift</kbd> + <kbd>(</kbd> donne <kbd>[</kbd>, <kbd>Shift</kbd> + <kbd>)</kbd> donne <kbd>]</kbd>,
+			<kbd>Shift</kbd> + <kbd>!</kbd> donne <kbd>\</kbd>.</li>
+		<li>Les deux <strong>Shift</strong> sont sous les pouces : maintenir <kbd>Entrée</kbd> ou <kbd>Espace</kbd>.</li>
+		<li><kbd>Échap</kbd> / <kbd>Ctrl</kbd> et <kbd>Menu</kbd> / <kbd>Alt</kbd> sont les pouces intérieurs.</li>
+		<li>En bas à gauche, <kbd>Ctrl+Shift</kbd> maintenus ensemble (raccourcis du type Ctrl+Shift+T).</li>
+		<li><kbd>Y</kbd> maintenu active le <a href="#pointage">mode précision</a> des trackballs ; tapé, il donne « y ».</li>
+	</ul>
+</section>
+
+<section id="numarr">
+	<div class="layer-head"><h2>NumArr</h2><span class="pill">maintenir Retour arr.</span></div>
+	<div class="board" data-layer="numarr"></div>
+	<ul>
+		<li>Les chiffres sont ceux du <strong>pavé numérique</strong> : ils fonctionnent quel que soit l'état de Maj.
+			Le clavier rallume <strong>Verr num</strong> automatiquement dès que l'ordinateur l'éteint.</li>
+		<li><kbd>²</kbd> donne ³ avec Shift. <kbd>²</kbd>, <kbd>≤</kbd> et <kbd>≥</kbd> sont des
+			<a href="#os">caractères spéciaux</a>.</li>
+	</ul>
+</section>
+
+<section id="spec">
+	<div class="layer-head"><h2>Spec</h2><span class="pill">maintenir Tab</span></div>
+	<div class="board" data-layer="spec"></div>
+	<ul>
+		<li>Les lettres accentuées donnent leur majuscule avec Shift (<kbd>Shift</kbd> + <kbd>é</kbd> = É).
+			Shift peut rester maintenu : « ÉTÉ » s'écrit d'une traite.</li>
+		<li><kbd>Mail</kbd> et <kbd>Mail pro</kbd> tapent les adresses e-mail personnelle et professionnelle enregistrées dans le firmware.</li>
+		<li><kbd>`</kbd> et <kbd>~</kbd> sont des touches mortes du clavier français : taper <kbd>Espace</kbd>
+			après pour obtenir le caractère seul.</li>
+	</ul>
+</section>
+
+<section id="fun">
+	<div class="layer-head"><h2>Fun</h2><span class="pill">maintenir ^</span></div>
+	<div class="board" data-layer="fun"></div>
+	<ul>
+		<li><kbd>Win+↑ ← ↓ →</kbd> : agrandir et ancrer les fenêtres (Windows et GNOME).</li>
+		<li><kbd>OS Win</kbd> / <kbd>OS Linux</kbd> : forcer le mode des caractères spéciaux si la détection
+			s'est trompée (voir <a href="#os">Linux / Windows</a>). Le choix dure jusqu'au prochain branchement.</li>
+		<li><kbd>LED</kbd> : allumer ou éteindre l'éclairage.</li>
+		<li><kbd>Gaming</kbd> : bascule sur la couche Gaming, qui reste active jusqu'au retour par sa touche
+			<kbd>Azerty</kbd>.</li>
+		<li><kbd>Boot</kbd> met la moitié droite en mode flashage ; <kbd>Reboot</kbd> la redémarre.</li>
+	</ul>
+</section>
+
+<section id="gaming">
+	<div class="layer-head"><h2>Gaming</h2><span class="pill">verrouillée : ^ + Gaming pour entrer, Azerty pour sortir</span></div>
+	<div class="board" data-layer="gaming"></div>
+	<ul>
+		<li>Les lettres sont décalées d'une colonne vers la droite : <kbd>Z Q S D</kbd> tombent sous les doigts
+			de la main gauche, avec Shift, Ctrl et des chiffres à portée.</li>
+		<li>Aucune touche à double fonction ni <a href="#combos">combo</a> sur cette couche : appuyer sur S et D
+			ensemble ne fait pas de clic.</li>
+		<li>Le pouce droit extérieur reste <kbd>Retour arr.</kbd> (NumArr n'est pas accessible : Gaming passe devant) ; les encodeurs restent actifs.</li>
+	</ul>
+</section>
+
+<section id="combos">
+	<h2>Combos</h2>
+	<p>Deux touches appuyées <strong>en même temps</strong> (à moins de 25 ms d'écart) produisent une autre action.
+	Les combos sont désactivées sur la couche Gaming.</p>
+	<table>
+		<tr><th>Touches</th><th>Résultat</th></tr>
+		<tr><td><kbd>A</kbd> + <kbd>E</kbd></td><td>æ (Æ avec Shift)</td></tr>
+		<tr><td><kbd>O</kbd> + <kbd>E</kbd></td><td>œ (Œ avec Shift)</td></tr>
+		<tr><td><kbd>F</kbd> + <kbd>D</kbd></td><td>clic gauche</td></tr>
+		<tr><td><kbd>D</kbd> + <kbd>S</kbd></td><td>clic droit</td></tr>
+		<tr><td><kbd>F</kbd> + <kbd>S</kbd></td><td>clic du milieu</td></tr>
+	</table>
+	<p class="note">Si une combo se déclenche en tapant vite, ou si elle rate quand on la veut, la fenêtre se règle
+	dans <code>config.h</code> (<code>COMBO_TERM</code>, aujourd'hui 25 ms).</p>
+</section>
+
+<section id="pointage">
+	<h2>Trackballs</h2>
+	<table>
+		<tr><th>Trackball</th><th>Rôle</th></tr>
+		<tr><td>droite</td><td>déplace le pointeur</td></tr>
+		<tr><td>gauche</td><td>fait défiler (verticalement et horizontalement)</td></tr>
+	</table>
+	<p><strong>Mode précision</strong> : tant que <kbd>Y</kbd> est maintenue, le pointeur ralentit fortement,
+	pour viser un petit élément. Relâcher Y rend la vitesse normale. Un appui bref sur Y tape simplement « y ».</p>
+	<p><strong>Clics</strong> : par les <a href="#combos">combos</a> F+D (gauche), D+S (droit) et F+S (milieu).</p>
+</section>
+
+<section id="encodeurs">
+	<h2>Encodeurs</h2>
+	<div class="cols">
+		<div>
+			<h3>Gauche — son et texte</h3>
+			<table>
+				<tr><th>Geste</th><th>Effet</th></tr>
+				<tr><td>tourner</td><td>volume − / +</td></tr>
+				<tr><td>cliquer</td><td>couper le son</td></tr>
+				<tr><td>Shift + tourner</td><td>mot précédent / suivant</td></tr>
+				<tr><td>Alt + tourner</td><td>sélectionner mot par mot</td></tr>
+			</table>
+		</div>
+		<div>
+			<h3>Droit — musique et LED</h3>
+			<table>
+				<tr><th>Geste</th><th>Effet</th></tr>
+				<tr><td>tourner</td><td>morceau précédent / suivant</td></tr>
+				<tr><td>cliquer</td><td>lecture / pause</td></tr>
+				<tr><td>Shift + tourner</td><td>luminosité</td></tr>
+				<tr><td>Ctrl + tourner</td><td>teinte</td></tr>
+				<tr><td>Alt + tourner</td><td>saturation</td></tr>
+				<tr><td>Ctrl + Shift + tourner</td><td>effet lumineux</td></tr>
+				<tr><td>Ctrl + Alt + tourner</td><td>vitesse de l'effet</td></tr>
+			</table>
+		</div>
+	</div>
+	<p class="note">Les réglages lumineux faits à l'encodeur sont mémorisés : ils restent après débranchement.
+	Shift, Ctrl et Alt sont les pouces maintenus (Entrée ou Espace, Échap, Menu).</p>
+</section>
+
+<section id="os">
+	<h2>Linux / Windows : caractères spéciaux</h2>
+	<p>Les caractères absents du clavier français (à, é, ç, æ, œ, ², ≤, →, ®…) ne s'envoient pas de la même façon
+	selon le système. Le clavier <strong>détecte le système au branchement</strong> et choisit la bonne méthode.
+	Un témoin lumineux de 1,5 s le confirme sur les deux moitiés :</p>
+	<table>
+		<tr><th>Couleur</th><th>Système</th><th>Méthode</th><th>Réglage nécessaire sur l'ordinateur</th></tr>
+		<tr><td><strong style="color:#d33">rouge</strong></td><td>Linux</td><td>séquence Compose</td>
+			<td>disposition Français ; touche Compose = <strong>Arrêt défil</strong>.<br>
+			Fedora / GNOME : <code>gsettings set org.gnome.desktop.input-sources xkb-options "['compose:sclk']"</code>
+			(ou Ajustements → Clavier → Touche Compose).</td></tr>
+		<tr><td><strong style="color:#36c">bleu</strong></td><td>Windows</td><td>code Unicode</td>
+			<td>disposition Français ; <strong>WinCompose</strong> installé et lancé, touche Compose = Alt droite.</td></tr>
+	</table>
+	<p>Si la détection se trompe : <kbd>^</kbd> maintenu + <kbd>Y</kbd> force Windows, <kbd>^</kbd> + <kbd>U</kbd>
+	force Linux. Seule la moitié droite clignote alors. Le choix est oublié au prochain branchement.</p>
+
+	<h3>Séquences utilisées sous Linux</h3>
+	<p>Utile si un caractère ne sort pas : il suffit de vérifier que la séquence existe dans le système.
+	Compose = Arrêt défil.</p>
+	<table>
+		<tr><th>Caractère</th><th>Séquence</th><th>Caractère</th><th>Séquence</th></tr>
+		<tr><td>à è ù</td><td>Compose <code>`</code> a / e / u</td><td>æ œ</td><td>Compose <code>a e</code> / <code>o e</code></td></tr>
+		<tr><td>é</td><td>Compose <code>' e</code></td><td>¿ ¡</td><td>Compose <code>? ?</code> / <code>! !</code></td></tr>
+		<tr><td>ç</td><td>Compose <code>, c</code></td><td>®</td><td>Compose <code>O R</code></td></tr>
+		<tr><td>² ³</td><td>Compose <code>^ 2</code> / <code>^ 3</code></td><td>→</td><td>Compose <code>- &gt;</code></td></tr>
+		<tr><td>≤ ≥</td><td>Compose <code>&lt; =</code> / <code>&gt; =</code></td><td></td><td></td></tr>
+	</table>
+	<p class="note">Sur l'ordinateur, une majuscule accentuée s'obtient par la même séquence avec la lettre en majuscule
+	(le clavier s'en charge quand Shift est maintenu).</p>
+</section>
+
+<section id="led">
+	<h2>Éclairage</h2>
+	<ul>
+		<li>Effet par défaut : les touches s'illuminent autour de la frappe (<em>solid reactive wide</em>).</li>
+		<li><strong>Extinction automatique</strong> après 10 minutes sans frappe ni mouvement, sur les deux moitiés
+			ensemble. La première touche rallume tout.</li>
+		<li>Les LED s'éteignent aussi quand l'ordinateur met l'USB en veille.</li>
+		<li>On/off : <kbd>^</kbd> + touche en haut à droite. Réglages : <a href="#encodeurs">encodeur droit</a>.</li>
+		<li>Le témoin du système (rouge / bleu) ne s'affiche que si les LED sont allumées.</li>
+	</ul>
+</section>
+
+<section id="flash">
+	<h2>Compiler et flasher</h2>
+	<h3>Compiler</h3>
+	<p>Depuis le dossier de QMK, lancer :</p>
+	<p><code>make fingerpunch/ximi/v2:majyk FP_TRACKBALL_BOTH=yes RGB_MATRIX_ENABLE=yes ENCODER_ENABLE=yes -j4</code></p>
+	<p>Résultat : le fichier <code>fingerpunch_ximi_v2_majyk.uf2</code> (environ 128 Ko).</p>
+
+	<h3>Flasher (les deux moitiés, l'une après l'autre)</h3>
+	<ol>
+		<li>Brancher la moitié à flasher seule.</li>
+		<li>La mettre en mode flashage : <strong>double appui rapide sur son bouton reset</strong>.
+			Pour la moitié droite déjà en marche, <kbd>^</kbd> + <kbd>Boot</kbd> fonctionne aussi.</li>
+		<li>Un disque <code>RPI-RP2</code> apparaît : y copier le fichier <code>.uf2</code>.
+			La moitié redémarre toute seule.</li>
+		<li>Recommencer avec l'autre moitié, puis rebrancher le câble entre les deux et l'USB à droite.</li>
+	</ol>
+	<p class="note">Vérification rapide après flashage : <kbd>Tab</kbd> + <kbd>Q</kbd> doit donner €,
+	et le témoin rouge (Linux) ou bleu (Windows) doit s'allumer au branchement.</p>
+
+	<h3>Modifier la keymap</h3>
+	<p>Fichiers : <code>keymap.c</code>, <code>config.h</code> et <code>rules.mk</code>, dans le dossier
+	de la keymap <code>majyk</code>. Ce dossier est un dépôt git : chaque modification y est enregistrée
+	par un commit. Une sauvegarde est faite chaque jour (gardée 14 jours) et chaque mois (gardée un an).</p>
+</section>
+
+</main>
+<footer>Ximi v2 · keymap majyk · 4 décembre 2026</footer>
+
+<script>
+// Chaque touche : "texte" ou [texte, maintenu, classe, sous-texte]
+// classes : lt (couche) mod (modificateur) sp (caractère spécial) sys ms none trns
+const N = ["—", "", "none"], T = ["▽", "", "trns"];
+const L = {
+	azerty: {
+		left: [
+			[["GUI","","","Windows / Super"], "A","Z","E","R","T"],
+			[["(","","","Shift : ["], "Q","S","D","F","G"],
+			[["Ctrl+Shift","","small"], "W","X","C","V","B"],
+		],
+		right: [
+			[["Y","Précis","lt"], "U","I","O","P",["Suppr","","small"]],
+			["H","J","K","L","M",[")","","","Shift : ]"]],
+			["N",",",";",":",["!","","","Shift : \\"],["^","Fun","lt"]],
+		],
+		lthumb: [["Mute","","ms enc","vol. ±"], ["Tab","Spec","lt"], ["Entrée","Shift","mod"], ["Échap","Ctrl","mod"]],
+		rthumb: [["Menu","Alt","mod"], ["Espace","Shift","mod"], ["Retour","NumArr","lt"], ["Lect.","","ms enc","piste ±"]],
+		dead: true,
+	},
+	numarr: {
+		left: [
+			[T,"6","7","8","9","0"],
+			["%","1","2","3","4","5"],
+			[T,"/","*","-","+","="],
+		],
+		right: [
+			[["Pg↑","","small"],"'","↑",'"',["Début","","small"],T],
+			[["Pg↓","","small"],"←","↓","→",["Fin","","small"],["²","","sp","Shift : ³"]],
+			["<",">","{","}",["≤","","sp"],["≥","","sp"]],
+		],
+		lthumb: [["▽","","trns enc"], T, T, T],
+		rthumb: [T, T, ["Retour","maintenue","lt on"], ["▽","","trns enc"]],
+	},
+	spec: {
+		left: [
+			[T,["à","","sp","À"],["è","","sp","È"],["é","","sp","É"],["®","","sp"],"&"],
+			[N,"€","$","#","_","-"],
+			[T,N,N,["ç","","sp","Ç"],["Mail pro","","small"],["Mail","","small"]],
+		],
+		right: [
+			["|",["ù","","sp","Ù"],N,"°",N,N],
+			[["`","","","morte"],["~","","","morte"],N,["→","","sp"],"µ",N],
+			["@",["¿","","sp"],N,N,["¡","","sp"],N],
+		],
+		lthumb: [["▽","","trns enc"], ["Tab","maintenue","lt on"], T, T],
+		rthumb: [T, T, T, ["▽","","trns enc"]],
+	},
+	fun: {
+		left: [
+			[T,"F1","F2","F3","F4",N],
+			[N,"F5","F6","F7","F8",N],
+			[["Gaming","","lt","verrouille"],"F9","F10","F11","F12",N],
+		],
+		right: [
+			[["OS Win","","sys small","témoin bleu"],["OS Linux","","sys small","témoin rouge"],["Win+↑","","small"],N,N,["LED","","ms","on / off"]],
+			[N,["Win+←","","small"],["Win+↓","","small"],["Win+→","","small"],N,N],
+			[["Ctrl+Alt +Suppr","","small"],["Alt+F4","","small"],["Ctrl+Shift +Échap","","small","tâches"],["Boot","","sys","flashage"],["Reboot","","sys small"],["^","maintenue","lt on"]],
+		],
+		lthumb: [["▽","","trns enc"], T, T, T],
+		rthumb: [T, T, T, ["▽","","trns enc"]],
+	},
+	gaming: {
+		left: [
+			[["Échap","","small"],"Tab","A","Z","E","R"],
+			[["Shift","","mod small"],"3","Q","S","D","F"],
+			[["Ctrl","","mod small"],"4","W","X","C","V"],
+		],
+		right: [
+			["T","Y","U","I","O","P"],
+			["G","H","J","K","L","M"],
+			["B","N",",",N,N,["Azerty","","lt","retour"]],
+		],
+		lthumb: [["Mute","","ms enc"], "2", ["Espace","","small"], "1"],
+		rthumb: [["Entrée","","small"], N, ["Retour","","small"], ["Lect.","","ms enc"]],
+	},
+};
+
+function keyEl(k, extra) {
+	if (typeof k === "string") k = [k];
+	const [t, h = "", cls = "", s = ""] = k;
+	const d = document.createElement("div");
+	d.className = ["key", cls, extra].filter(Boolean).join(" ");
+	d.innerHTML = `<span class="t"></span>` + (s ? `<span class="s"></span>` : "") + (h ? `<span class="h"></span>` : "");
+	d.querySelector(".t").textContent = t;
+	if (s) d.querySelector(".s").textContent = s;
+	if (h) d.querySelector(".h").textContent = h;
+	return d;
+}
+
+function half(rows, thumbs, side, dead) {
+	const g = document.createElement("div");
+	g.className = "half";
+	rows.forEach(r => r.forEach(k => g.appendChild(keyEl(k))));
+	// rangée des pouces : encodeur sous la 2e colonne extérieure, pouces sur les 3 colonnes intérieures
+	const cols = side === "left" ? [2, 4, 5, 6] : [1, 2, 3, 5];
+	thumbs.forEach((k, i) => {
+		const e = keyEl(k, "thumb");
+		e.style.gridColumn = cols[i];
+		e.style.gridRow = 4;
+		g.appendChild(e);
+	});
+	if (dead) {
+		const dc = side === "left" ? [4, 5, 6] : [1, 2, 3];
+		dc.forEach(c => { const e = keyEl(["", "", "dead"]); e.style.gridColumn = c; e.style.gridRow = 5; e.title = "inutilisée"; g.appendChild(e); });
+	}
+	return g;
+}
+
+document.querySelectorAll(".board").forEach(b => {
+	const l = L[b.dataset.layer];
+	b.appendChild(half(l.left, l.lthumb, "left", l.dead));
+	b.appendChild(half(l.right, l.rthumb, "right", l.dead));
+});
+</script>
+</body>
+</html>
